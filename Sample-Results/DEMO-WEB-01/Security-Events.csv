@@ -1,0 +1,4 @@
+﻿LogName,Id,RecordId,TimeCreated,ProviderName
+Microsoft-Windows-Windows Defender/Operational,1116,1,2026-01-01T00:00:00Z,Synthetic
+Microsoft-Windows-Windows Defender/Operational,1116,2,2026-01-01T00:00:00Z,Synthetic
+Microsoft-Windows-Windows Defender/Operational,1116,3,2026-01-01T00:00:00Z,Synthetic

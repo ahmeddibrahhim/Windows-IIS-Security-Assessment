@@ -1,0 +1,2 @@
+﻿Location,DirectoryBrowsing,AnonymousAuth,BasicAuth,CustomErrors,HttpErrorMode,AllowUnlistedVerbs
+Demo Site/Service,False,False,True,Unavailable,DetailedLocalOnly,True

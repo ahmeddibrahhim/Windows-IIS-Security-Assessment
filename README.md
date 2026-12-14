@@ -1,0 +1,48 @@
+# Windows Server & IIS Security Assessment Toolkit
+
+A portfolio project for authorized, read-only Windows Server and Microsoft IIS security assessments. It demonstrates collecting configuration evidence, reviewing patch inventory, identifying security leads and translating them into remediation tasks.
+
+**Status:** portfolio prototype; Windows PowerShell 5.1 runtime testing is pending. All included sample data is synthetic, not production evidence or a lab execution result. No employer infrastructure or incident information is included.
+
+## Features
+- Windows build, hotfixes, servicing packages, .NET Framework and reboot indicators
+- IIS applications, pool identities, error handling, authentication and request filtering
+- NTFS ACL review of local web.config files (no contents exported)
+- HTTP.sys, TLS registry indicators, global module inventory and selected event metadata
+- CSV output, rule-based review leads and an Excel dashboard
+
+## Requirements and quick start
+Use a personal Windows Server VM with IIS and Windows PowerShell 5.1. Take a VM checkpoint first. Open an elevated PowerShell in the extracted repository directory. Follow local execution policies; do not bypass an organization's controls.
+
+```powershell
+# Actual local inventory (writes reports to a private location)
+.\Scripts\IIS-Security-Assessment.ps1 -OutputRoot "$env:USERPROFILE\IIS-Assessment-Reports"
+
+# Summarize the synthetic fixtures without IIS or administrator privileges
+.\Scripts\Generate-Security-Summary.ps1 -InputRoot .\Sample-Results -OutputRoot .\Summary-Output
+
+# Validate the synthetic fixture results
+.\Tests\Test-SyntheticSummary.ps1
+```
+
+For actual collected reports, set `-InputRoot` to the private report parent folder, with one collection folder per host. Do not mix collection dates for the same host. Missing or failed checks are documented in Collection-notes.txt; empty files do not mean a clean system.
+
+## Repository guide
+- `Scripts/`: collector and summary generator
+- `Sample-Results/`: fictional fixtures plus independently prepared expected outputs
+- `Dashboard/`: Excel workbook populated from expected synthetic results; edit asset and findings tables manually or replace their contents with authorized sanitized results. It is not a live CSV connector.
+- `Documentation/`: assessment methodology, remediation guide and sample report
+- `Tests/`: synthetic fixture test to run in PowerShell
+- `Screenshots/`: instructions to capture genuine lab screenshots; dashboard preview is a workbook render, not a terminal capture
+
+## Interpretation and limitations
+The collector does not modify IIS, change ACLs, patch, restart, scan for malware or perform exploit tests. It creates files and generates normal read/audit activity. Event queries are capped per ID. ACL review is not an effective access calculation; IIS configuration is not proof of external access; missing TLS registry settings may represent OS defaults. The summary is a triage aid, not a vulnerability scanner or authoritative compliance engine. Patch status stays Needs review until vendor applicability, supersedence and installed packages are independently verified. Counts are findings, not unique vulnerabilities or infections. No full event messages or raw configuration contents are collected. Review actual output locally because hostnames, paths and account names may still be sensitive.
+
+## References
+- Microsoft Security Response Center: https://msrc.microsoft.com/update-guide
+- Microsoft lifecycle: https://learn.microsoft.com/lifecycle/
+- IIS configuration reference: https://learn.microsoft.com/iis/configuration/
+- Windows PowerShell documentation: https://learn.microsoft.com/powershell/
+
+## Publication
+Keep the repository private until you verify the code, test in your VM and confirm publication permissions. Never commit real employer output. See LICENSE-NOTE.md. Project prepared with AI assistance; review and test before representing it as your own demonstrated work.

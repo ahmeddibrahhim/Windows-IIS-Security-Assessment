@@ -1,0 +1,16 @@
+﻿Asset,Category,Severity,Location,Observation,Action,Status
+DEMO-WEB-01,Patching,Review,OS / .NET,Patch inventory requires vendor-baseline comparison,Validate applicability and supersedence using official advisories,Open
+DEMO-WEB-01,Access control,High,Demo Site,Everyone FullControl grant; effective access not tested,Review inherited ACL and approved application permissions,Open
+DEMO-WEB-01,IIS,Medium,Demo Site,ASP.NET CustomErrors Off,Verify external error exposure and configure approved error handling,Open
+DEMO-WEB-01,Authentication,Review,Demo Site,Anonymous authentication enabled,Verify actual application authorization,Open
+DEMO-WEB-01,IIS,Review,Demo Site,Unlisted HTTP methods allowed,Review handler and application method requirements,Open
+DEMO-WEB-01,Access control,Review,DemoPool,NetworkService identity,Review application isolation and access dependencies,Open
+DEMO-WEB-01,TLS,Medium,TLS 1.0,Legacy TLS explicitly enabled,Validate effective protocol support and compatibility,Open
+DEMO-WEB-01,Monitoring,High,Defender,3 detection events; not distinct infections,Correlate full event details and remediation outcomes,Open
+DEMO-WEB-02,Patching,Review,OS / .NET,Patch inventory requires vendor-baseline comparison,Validate applicability and supersedence using official advisories,Open
+DEMO-WEB-02,IIS,Medium,Demo Site,Directory browsing enabled,Review business need and disable where unnecessary,Open
+DEMO-WEB-02,Authentication,Review,Demo Site,Anonymous authentication enabled,Verify actual application authorization,Open
+DEMO-WEB-03,Patching,Review,OS / .NET,Patch inventory requires vendor-baseline comparison,Validate applicability and supersedence using official advisories,Open
+DEMO-WEB-03,IIS,Review,Demo Site/Service,CustomErrors unavailable,Confirm application type and effective configuration,Open
+DEMO-WEB-03,Authentication,Review,Demo Site/Service,Basic authentication enabled,Verify HTTPS enforcement and approved authentication,Open
+DEMO-WEB-03,IIS,Review,Demo Site/Service,Unlisted HTTP methods allowed,Review handler and application method requirements,Open
