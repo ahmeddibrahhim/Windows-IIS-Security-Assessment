@@ -1,0 +1,21 @@
+# Private assessment results
+Reports/
+Results/
+Output/
+Evidence/
+Private-Results/
+
+# Sensitive files
+*.evtx
+*.log
+*.zip
+*.env
+web.config
+applicationHost.config
+
+# Temporary files
+*.tmp
+*.bak
+~$*
+Thumbs.db
+Desktop.ini
