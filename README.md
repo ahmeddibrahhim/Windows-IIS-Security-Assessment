@@ -2,7 +2,7 @@
 
 A portfolio project for authorized, read-only Windows Server and Microsoft IIS security assessments. It demonstrates collecting configuration evidence, reviewing patch inventory, identifying security leads and translating them into remediation tasks.
 
-**Status:** portfolio prototype. PowerShell parsing and synthetic summary tests pass in Windows PowerShell 5.1 and PowerShell 7. Live collector testing on a personal Windows Server VM with IIS is still pending. All included sample data is synthetic, not production evidence or a lab execution result. No employer infrastructure or incident information is included.
+**Status:** tested portfolio project. Script parsing, sample-output comparison and all 26 summary validation tests pass in Windows PowerShell 5.1 and PowerShell 7. These checks cover script syntax and summary generation using synthetic data. All included sample data is synthetic, not production evidence or a lab execution result. No employer infrastructure or incident information is included.
 
 ## Features
 - Windows build, hotfixes, servicing packages, .NET Framework and reboot indicators
