@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the synthetic findings from the Windows Server and IIS Security Assessment Toolkit.">
+  <title>IIS Security Assessment · Findings explorer</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="sample-data.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#findings">Skip to findings</a>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Project navigation">
+      <a class="brand" href="../README.md"><span class="brand-symbol" aria-hidden="true">IIS</span><span>Security<br>Assessment</span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <a class="nav-link active" href="#overview" aria-current="page">Assessment overview</a>
+      <a class="nav-link" href="#findings">Explore findings</a>
+      <a class="nav-link" href="#workflow">How it works</a>
+      <div class="sidebar-label resources-label">PROJECT RESOURCES</div>
+      <a class="nav-link" href="../Documentation/Assessment-Methodology.md">Methodology</a>
+      <a class="nav-link" href="../Documentation/Remediation-Guide.md">Remediation guide</a>
+      <a class="nav-link" href="../Sample-Results/Expected-Summary/Findings.csv" download>Sample findings CSV</a>
+      <div class="sidebar-note"><strong>A view into the workflow</strong><p>Explore fictional server records. No connection to a live server.</p></div>
+    </aside>
+    <main>
+      <header class="topbar"><span>Windows Server &amp; IIS</span><span class="example-badge">Synthetic example</span></header>
+      <section id="overview" class="overview" aria-labelledby="page-title">
+        <div class="eyebrow">ASSESSMENT WORKSPACE</div>
+        <h1 id="page-title">See what needs attention.</h1>
+        <p class="intro">Explore the evidence, understand the findings, and review the next action.</p>
+        <div class="source-note">Data: repository sample fixtures · Findings are review leads, not confirmed vulnerabilities.</div>
+        <noscript><p class="notice">Enable JavaScript to use the explorer. The sample findings CSV is also available in the navigation.</p></noscript>
+        <div class="metrics" aria-label="Summary for current filters">
+          <article class="metric"><span>Assets in view</span><strong id="asset-count">—</strong><small>Fictional Windows servers</small></article>
+          <article class="metric"><span>Findings shown</span><strong id="finding-count">—</strong><small>Matches your current filters</small></article>
+          <article class="metric"><span>High severity</span><strong id="high-count">—</strong><small>Prioritize investigation</small></article>
+          <article class="metric"><span>Needs review</span><strong id="review-count">—</strong><small>More evidence required</small></article>
+        </div>
+        <div class="charts">
+          <section class="panel" aria-labelledby="asset-chart-title"><div class="panel-heading"><h2 id="asset-chart-title">Findings by asset</h2><span>Click an asset to filter</span></div><div id="asset-chart" class="bar-chart"></div></section>
+          <section class="panel" aria-labelledby="severity-chart-title"><div class="panel-heading"><h2 id="severity-chart-title">Severity breakdown</h2><span>Click a severity to filter</span></div><div id="severity-chart" class="bar-chart"></div><p class="chart-note">“Review” means unresolved evidence, not low risk.</p></section>
+        </div>
+      </section>
+      <section id="findings" class="panel finding-panel" aria-labelledby="findings-title">
+        <div class="section-heading"><div><div class="eyebrow">EVIDENCE TO ACTION</div><h2 id="findings-title">Finding explorer</h2></div><button id="export" class="secondary-button" type="button">Export visible CSV</button></div>
+        <div class="filters">
+          <label class="search-label">Search findings<input id="search" type="search" placeholder="Search a finding, category or action"></label>
+          <label>Asset<select id="asset-filter"><option value="">All assets</option></select></label>
+          <label>Severity<select id="severity-filter"><option value="">All severities</option><option>High</option><option>Medium</option><option>Review</option></select></label>
+          <button id="reset" class="text-button" type="button">Reset filters</button>
+        </div>
+        <div class="results-toolbar"><p id="result-status" role="status" aria-live="polite" aria-atomic="true"></p><span>Ordered by severity</span></div>
+        <div class="table-wrap" role="region" aria-label="Findings table" tabindex="0">
+          <table><caption class="visually-hidden">Synthetic findings matching the selected filters, with recommended actions.</caption><thead><tr><th scope="col">Asset</th><th scope="col">Severity</th><th scope="col">Category</th><th scope="col">Finding &amp; next action</th></tr></thead><tbody id="finding-rows"></tbody></table>
+        </div>
+        <div id="empty-state" class="empty-state" hidden><h3>No matching findings</h3><p>Try another search or reset the filters to see all sample records.</p></div>
+      </section>
+      <section id="workflow" class="workflow-section" aria-labelledby="workflow-title"><div class="eyebrow">THE ASSESSMENT PROCESS</div><h2 id="workflow-title">From configuration to a clear next step.</h2><div class="workflow-grid">
+        <details class="workflow-card"><summary><span>Collect evidence</span><small>Read the server’s settings</small></summary><p>The assessment script reads configuration and selected event metadata, then writes local reports.</p></details>
+        <details class="workflow-card"><summary><span>Review the findings</span><small>Turn records into review leads</small></summary><p>The summary script checks the reports for configuration concerns and gaps in collection coverage.</p></details>
+        <details class="workflow-card"><summary><span>Plan &amp; verify</span><small>Choose and validate the action</small></summary><p>An assessor confirms exposure and business requirements, agrees a change, and checks the result. This dashboard performs no remediation.</p></details>
+      </div></section>
+      <footer>Windows Server &amp; IIS Security Assessment Toolkit <span>Sample data only · Works offline</span></footer>
+    </main>
+  </div>
+</body>
+</html>

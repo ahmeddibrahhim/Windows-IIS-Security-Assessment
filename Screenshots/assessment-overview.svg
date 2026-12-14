@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="410" viewBox="0 0 1120 410" role="img" aria-labelledby="title description">
+  <title id="title">Windows Server and IIS assessment overview</title>
+  <desc id="description">Synthetic sample: 3 assets, 15 findings. High 2, Medium 3, Review 10. Findings by host are shown as stacked bars.</desc>
+  <rect width="1120" height="410" rx="18" fill="#102b3b"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="40" y="48" fill="#94e0db" font-size="17" letter-spacing="2">WINDOWS SERVER + IIS</text>
+    <text x="40" y="111" fill="#ffffff" font-size="44" font-weight="600">Evidence into action.</text>
+    <text x="40" y="151" fill="#c2d8e5" font-size="21">Security assessment, clearly explained.</text>
+    <text x="40" y="235" fill="#ffffff" font-size="46" font-weight="600">3</text>
+    <text x="190" y="235" fill="#ffffff" font-size="46" font-weight="600">15</text>
+    <text x="375" y="235" fill="#ffffff" font-size="46" font-weight="600">10</text>
+    <text x="40" y="269" fill="#c2d8e5" font-size="19">Assets</text>
+    <text x="190" y="269" fill="#c2d8e5" font-size="19">Findings</text>
+    <text x="375" y="269" fill="#c2d8e5" font-size="19">Need review</text>
+    <rect x="40" y="322" width="510" height="42" rx="8" fill="#204454"/>
+    <text x="59" y="349" fill="#e3f3fa" font-size="18">Collect reports  /  Review findings  /  Plan action</text>
+    <rect x="646" y="30" width="434" height="51" rx="8" fill="#204454"/>
+    <text x="668" y="63" fill="#b5efe7" font-size="20">SYNTHETIC EXAMPLE DATA</text>
+    <text x="686" y="116" fill="#ffffff" font-size="21" font-weight="600">Findings by asset</text>
+    <text x='686' y='149' fill='#d9e7ef' font-size='18'>DEMO-WEB-01</text><rect x='686' y='161' width='350' height='22' rx='4' fill='#294958'/><text x='1060' y='178' fill='#ffffff' font-size='20'>8</text>
+<rect x='686' y='161' width='87.5' height='22' fill='#f27a8c'/>
+<rect x='773.5' y='161' width='87.5' height='22' fill='#efb860'/>
+<rect x='861' y='161' width='175' height='22' fill='#72b0e0'/>
+<text x='686' y='214' fill='#d9e7ef' font-size='18'>DEMO-WEB-02</text><rect x='686' y='226' width='350' height='22' rx='4' fill='#294958'/><text x='1060' y='243' fill='#ffffff' font-size='20'>3</text>
+<rect x='686' y='226' width='43.75' height='22' fill='#efb860'/>
+<rect x='729.75' y='226' width='87.5' height='22' fill='#72b0e0'/>
+<text x='686' y='279' fill='#d9e7ef' font-size='18'>DEMO-WEB-03</text><rect x='686' y='291' width='350' height='22' rx='4' fill='#294958'/><text x='1060' y='308' fill='#ffffff' font-size='20'>4</text>
+<rect x='686' y='291' width='175' height='22' fill='#72b0e0'/>
+    <rect x="686" y="350" width="13" height="13" rx="2" fill="#f27a8c"/><text x="707" y="363" fill="#d9e7ef" font-size="18">High 2</text>
+    <rect x="795" y="350" width="13" height="13" rx="2" fill="#efb860"/><text x="816" y="363" fill="#d9e7ef" font-size="18">Medium 3</text>
+    <rect x="942" y="350" width="13" height="13" rx="2" fill="#72b0e0"/><text x="963" y="363" fill="#d9e7ef" font-size="18">Review 10</text>
+  </g>
+</svg>
