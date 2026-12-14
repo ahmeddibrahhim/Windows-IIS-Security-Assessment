@@ -1,8 +1,13 @@
 # Windows Server & IIS Security Assessment Toolkit
 
-A portfolio project for authorized, read-only Windows Server and Microsoft IIS security assessments. It demonstrates collecting configuration evidence, reviewing patch inventory, identifying security leads and translating them into remediation tasks.
+A Windows Server and Microsoft IIS security assessment toolkit based on assessment work I carried out in my current professional role. It brings together PowerShell-based evidence collection, configuration review, risk triage and remediation guidance.
 
-**Status:** tested portfolio project. Script parsing, sample-output comparison and all 26 summary validation tests pass in Windows PowerShell 5.1 and PowerShell 7. These checks cover script syntax and summary generation using synthetic data. All included sample data is synthetic, not production evidence or a lab execution result. No employer infrastructure or incident information is included.
+**Status:** tested security assessment project. Script parsing, sample-output comparison and all 26 summary validation tests pass in Windows PowerShell 5.1 and PowerShell 7. These checks cover script syntax and summary generation using synthetic data. All included sample data is synthetic, not production evidence or a lab execution result. No employer infrastructure or incident information is included.
+
+## Project background
+I used PowerShell scripts as part of a Windows Server and IIS security assessment at work. This repository documents that assessment approach and provides reusable scripts, reporting examples and remediation guidance. The summary generator has since received input-validation fixes and automated regression tests.
+
+The included server records, findings, dashboard and sample report use synthetic data to demonstrate the workflow. They are examples, not workplace evidence or measured outcomes from that assessment.
 
 ## Features
 - Windows build, hotfixes, servicing packages, .NET Framework and reboot indicators
@@ -50,4 +55,4 @@ The collector does not modify IIS, change ACLs, patch, restart, scan for malware
 - Windows PowerShell documentation: https://learn.microsoft.com/powershell/
 
 ## Publication
-Keep the repository private until you verify the code, test in your VM and confirm publication permissions. Never commit real employer output. See LICENSE-NOTE.md. Project prepared with AI assistance; review and test before representing it as your own demonstrated work.
+Keep workplace reports, hostnames, account details and incident evidence out of this public repository. Use synthetic examples when demonstrating the workflow. See LICENSE-NOTE.md for ownership and licensing information. Project code and documentation were prepared with AI assistance.
