@@ -2,7 +2,7 @@
 
 A portfolio project for authorized, read-only Windows Server and Microsoft IIS security assessments. It demonstrates collecting configuration evidence, reviewing patch inventory, identifying security leads and translating them into remediation tasks.
 
-**Status:** portfolio prototype; Windows PowerShell 5.1 runtime testing is pending. All included sample data is synthetic, not production evidence or a lab execution result. No employer infrastructure or incident information is included.
+**Status:** portfolio prototype. PowerShell parsing and synthetic summary tests pass in Windows PowerShell 5.1 and PowerShell 7. Live collector testing on a personal Windows Server VM with IIS is still pending. All included sample data is synthetic, not production evidence or a lab execution result. No employer infrastructure or incident information is included.
 
 ## Features
 - Windows build, hotfixes, servicing packages, .NET Framework and reboot indicators
@@ -23,9 +23,14 @@ Use a personal Windows Server VM with IIS and Windows PowerShell 5.1. Take a VM 
 
 # Validate the synthetic fixture results
 .\Tests\Test-SyntheticSummary.ps1
+
+# Validate summary rules, input rejection and unavailable IIS settings
+.\Tests\Test-SummaryValidation.ps1
 ```
 
 For actual collected reports, set `-InputRoot` to the private report parent folder, with one collection folder per host. Do not mix collection dates for the same host. Missing or failed checks are documented in Collection-notes.txt; empty files do not mean a clean system.
+
+Each OS-Inventory.csv must contain exactly one data row with a nonblank Host. A present TLS.csv must contain data rows with nonblank Protocol and Enabled columns. These validation failures stop summary generation before CSV reports are written; reports from an earlier run in the output folder are not removed. Missing IIS-Hardening, Access-Control, Application-Pools, TLS or Security-Events CSVs produce coverage review findings. Unavailable or blank DirectoryBrowsing, BasicAuth, AnonymousAuth and AllowUnlistedVerbs values produce a coverage review finding at the affected IIS location. Review Collection-notes.txt separately; the summary does not import those notes.
 
 ## Repository guide
 - `Scripts/`: collector and summary generator
